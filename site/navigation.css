@@ -891,3 +891,15 @@
 .team-source-banner { grid-template-columns: 1fr; max-width: 980px; margin-inline: auto; }
 .team-source-banner img { aspect-ratio: auto; height: auto; object-fit: contain; }
 .final-cta-visual a { display: block; }
+
+/* Hero: squad Bina (frente), Samuel e Luma (atrás), recortes reais sem fundo */
+.hero-squad { position: absolute; inset: 0; }
+.hero-squad .squad-agent { position: absolute; bottom: 0; height: auto; width: auto; max-width: none; left: auto; object-fit: contain; }
+.hero-squad .squad-bina { height: 74%; left: 50%; transform: translateX(-50%); z-index: 3; filter: drop-shadow(0 28px 36px rgba(7, 28, 22, .32)); }
+.hero-squad .squad-samuel { height: 63%; left: -5%; z-index: 2; filter: drop-shadow(0 20px 28px rgba(7, 28, 22, .24)) saturate(.92); }
+.hero-squad .squad-luma { height: 63%; right: -7%; z-index: 2; filter: drop-shadow(0 20px 28px rgba(7, 28, 22, .24)) saturate(.92); }
+@media (max-width: 760px) {
+  .hero-squad .squad-bina { height: 76%; }
+  .hero-squad .squad-samuel { height: 62%; left: -8%; }
+  .hero-squad .squad-luma { height: 62%; right: -10%; }
+}
