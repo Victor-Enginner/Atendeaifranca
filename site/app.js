@@ -9,9 +9,11 @@ let motionContext;
 const motionButton = document.querySelector('#motion-toggle');
 const stage = document.querySelector('.human-stage');
 const pivot = document.querySelector('.human-portrait-pivot');
+const agentes = [...document.querySelectorAll('.hero-squad .squad-agent')];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 function resetPointer() {
   pivot.style.transform = '';
+  agentes.forEach(a => a.classList.remove('is-foco'));
   document.querySelectorAll('.magnetic').forEach(el => el.style.transform = '');
 }
 document.querySelectorAll('.magnetic').forEach(el => {
@@ -30,7 +32,13 @@ stage.addEventListener('pointermove', event => {
   const rect = stage.getBoundingClientRect();
   const nx = clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
   const ny = clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
-  pivot.style.transform = `translate(${nx * 3}px,${ny * 3}px) rotate(${nx * 1.5}deg)`;
+  // Um agente por vez: só quem está sob o mouse reage; os outros ficam parados.
+  let foco = null;
+  for (const a of agentes) {
+    const r = a.getBoundingClientRect();
+    if (event.clientX >= r.left + r.width * .18 && event.clientX <= r.right - r.width * .18 && event.clientY >= r.top && event.clientY <= r.bottom) foco = a;
+  }
+  agentes.forEach(a => a.classList.toggle('is-foco', a === foco));
 });
 pivot.style.transition = 'transform 350ms ease-out';
 stage.addEventListener('pointerleave', resetPointer);
@@ -48,7 +56,9 @@ function configureMotion() {
     }
     gsap.matchMedia().add('(min-width: 761px)', () => {
       gsap.to('.human-glass', {y:20, ease:'none', scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.from('.site-preview', {rotateY:0, rotateX:0, y:25, ease:'none',scrollTrigger:{trigger:'.sites',start:'top bottom',end:'center center',scrub:1}});
+      if (document.querySelector('.site-preview') && document.querySelector('.sites')) {
+        gsap.from('.site-preview', {rotateY:0, rotateX:0, y:25, ease:'none',scrollTrigger:{trigger:'.sites',start:'top bottom',end:'center center',scrub:1}});
+      }
     });
   });
 }
@@ -75,11 +85,22 @@ const examples = {
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
   document.querySelector('#demo-message').textContent = examples[button.dataset.example];
 }));
-document.querySelector('#brief-form').addEventListener('submit', event => {
+const briefForm = document.querySelector('#brief-form');
+briefForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const content = `BRIEFING — ATENDE FRANCA\n\nNegócio: ${data.get('company')}\nInteresse: ${data.get('service')}\n\nRotina e objetivos:\n${data.get('need')}\n\nDocumento preparado localmente. Não enviado.\n`;
-  const url = URL.createObjectURL(new Blob([content], {type:'text/plain;charset=utf-8'}));
-  const link = document.createElement('a');link.href = url;link.download = 'meu-briefing-atende-franca.txt';link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const status = document.querySelector('#brief-status');
+  const submit = briefForm.querySelector('[type="submit"]');
+  submit.disabled = true;
+  status.textContent = 'Enviando…';
+  try {
+    const body = new URLSearchParams(new FormData(briefForm)).toString();
+    const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    briefForm.reset();
+    status.textContent = 'Briefing enviado. Respondemos pelo WhatsApp ou e-mail que você informou.';
+  } catch (error) {
+    status.innerHTML = 'Não consegui enviar agora. <a href="https://wa.me/5516982141822" target="_blank" rel="noopener">Chame no WhatsApp</a> ou escreva para victorengenheiroai@gmail.com.';
+  } finally {
+    submit.disabled = false;
+  }
 });

@@ -136,8 +136,10 @@ function renderVisualCase() {
     button.setAttribute('aria-pressed', String(button.dataset.case === selectedVisualCase))
   );
 
-  document.querySelectorAll('.af-gallery-item[data-gallery-cat]').forEach((card) => {
-    if (selectedVisualCase === 'todos') {
+  const galleryCards = [...document.querySelectorAll('.af-gallery-item[data-gallery-cat]')];
+  const hasMatch = galleryCards.some((card) => card.dataset.galleryCat === selectedVisualCase);
+  galleryCards.forEach((card) => {
+    if (selectedVisualCase === 'todos' || !hasMatch) {
       card.classList.remove('is-dimmed', 'is-highlighted');
     } else {
       const match = card.dataset.galleryCat === selectedVisualCase;

@@ -29,7 +29,10 @@ const iconPaths = {
   building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h2m2 0h2M9 10h2m2 0h2M9 14h2m2 0h2M9 22v-4h6v4"/>'
 };
 
+const brandImage = '<img src="assets/atende-franca-mark.svg" width="48" height="48" alt="" decoding="async">';
+
 function iconMarkup(name) {
+  if (name === 'brand') return brandImage;
   return `<svg viewBox="0 0 24 25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.spark}</svg>`;
 }
 

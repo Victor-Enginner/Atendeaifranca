@@ -135,7 +135,7 @@
 
     // Dynamic Showcase Card preview when hovering/focusing items inside the Mega Menu
     const showcaseImg = panel.querySelector('.mega-showcase-media img');
-    const showcaseTag = panel.querySelector('.mega-showcase-tag span');
+    const showcaseTag = panel.querySelector('.mega-showcase-tag span:not(.dot)');
     const showcaseTitle = panel.querySelector('.mega-showcase h4');
     const showcaseDesc = panel.querySelector('.mega-showcase p');
     const showcaseLink = panel.querySelector('.mega-showcase-cta');
