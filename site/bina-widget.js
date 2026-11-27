@@ -32,7 +32,7 @@
         <button class="bw-btn bw-min" type="button" aria-label="Navegar enquanto conversa">${svg('fechar')}</button>
       </div>
       <div class="bw-stage">
-        <div class="vo is-idle" aria-hidden="true"><span class="vo-glow"></span><span class="vo-ring vo-ring1"></span><span class="vo-ring vo-ring2"></span><span class="vo-core"></span></div>
+        <div class="vo is-idle" aria-hidden="true"><span class="vo-glow"></span><span class="vo-ring vo-ring1"></span><span class="vo-ring vo-ring2"></span><canvas class="vo-dots"></canvas></div>
         <div class="vo-bars is-idle" aria-hidden="true">${'<b></b>'.repeat(28)}</div>
         <div class="bw-pillslot"></div>
       </div>
@@ -65,7 +65,8 @@
   const orb = $('.vo'), barras = [...el.querySelectorAll('.vo-bars b')], barrasWrap = $('.vo-bars'), mini = [...el.querySelectorAll('.bw-mini-bars b')];
   const chat = $('.bw-chat'), acts = $('.bw-acts'), sub = $('.bw-sub'), tag = $('.bw-tag');
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let pill = null;
+  let pill = null, pontos = null;
+  const pegarPontos = () => pontos || (pontos = window.criarOrbPontos ? window.criarOrbPontos($('.vo-dots'), { tamanho: 150 }) : null);
   const pegarPill = () => pill || (pill = window.criarThinkingPill ? window.criarThinkingPill($('.bw-pillslot'), { label: 'Pronta', width: 180, active: false }) : null);
 
   let modo = 'idle', nivel = 0, inicio = 0, relogio = 0, pc = null, mic = null, actx = null, demo = false, timers = [];
@@ -94,6 +95,7 @@
       : 0.45 + 0.45 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 1.7));
     nivel += ((reduz ? (modo === 'idle' ? 0 : 0.4) : alvo) - nivel) * 0.12;
     orb.style.setProperty('--lvl', nivel.toFixed(3));
+    const pp = pegarPontos(); if (pp) pp.set(nivel, sub.textContent === 'Pensando' ? 'thinking' : modo);
     barras.forEach((b, i) => { const w = Math.abs(Math.sin(s * (modo === 'speaking' ? 6 : 3) + i * 0.55)) * 0.7 + 0.3; b.style.transform = `scaleY(${(0.08 + nivel * w * 0.92).toFixed(3)})`; });
     mini.forEach((b, i) => { const w = 0.5 + 0.5 * Math.abs(Math.sin(s * 6 + i)); b.style.transform = `scaleY(${(0.2 + nivel * w * 0.8).toFixed(3)})`; });
     if (el.dataset.estado !== 'ocioso' || nivel > 0.01) requestAnimationFrame(quadro);

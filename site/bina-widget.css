@@ -104,3 +104,8 @@
 .bw-devs button:hover, .bw-devs button[aria-selected="true"] { background: rgba(255, 255, 255, .09); }
 .bw-devs button[aria-selected="true"]::before { content: "● "; color: var(--g); }
 .bw[data-demo="sim"] .bw-dev, .bw[data-demo="sim"] .bw-mute { display: none; }
+
+/* Orbe pontilhado (canvas) no lugar da bola lisa: esfera de pontos com luz que percorre a superfície */
+.bw .vo-dots { position: relative; width: 150px; height: 150px; display: block; transform: scale(calc(1 + var(--lvl) * .06)); }
+.bw .vo-glow { opacity: calc(.18 + var(--lvl) * .3); }
+.bw .vo.is-idle .vo-glow { opacity: .12; }
