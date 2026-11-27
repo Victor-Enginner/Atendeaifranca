@@ -71,6 +71,7 @@
 
   let modo = 'idle', nivel = 0, inicio = 0, relogio = 0, pc = null, mic = null, actx = null, demo = false, timers = [];
   let medir = () => ({ bina: 0, voce: 0 });
+  let ultimaBina = 0, ultimaVoce = 0, candidato = null, desde = 0;
 
   function estado(texto) {
     sub.textContent = texto;
@@ -87,9 +88,14 @@
     const s = t / 1000;
     if (!demo && pc) {
       const { bina, voce } = medir();
-      const novo = bina > 0.02 ? 'Bina falando' : voce > 0.03 ? 'Ouvindo' : null;
-      if (novo && sub.textContent !== novo) estado(novo);
-      if (!novo && modo !== 'idle' && sub.textContent !== 'Pode falar') estado('Pode falar');
+      // Histerese: o status só muda depois de um tempo estável, para não piscar a cada pausa entre palavras.
+      const agora = performance.now();
+      if (bina > 0.02) ultimaBina = agora;
+      if (voce > 0.03) ultimaVoce = agora;
+      const novo = agora - ultimaBina < 900 ? 'Bina falando' : agora - ultimaVoce < 700 ? 'Ouvindo' : 'Pode falar';
+      if (novo !== sub.textContent && (novo !== 'Pode falar' || modo !== 'idle' || sub.textContent !== 'Pode falar')) {
+        if (novo === candidato) { if (agora - desde > 250) estado(novo); } else { candidato = novo; desde = agora; }
+      } else candidato = null;
     }
     const alvo = modo === 'idle' ? 0 : modo === 'listening' ? 0.35 + 0.3 * Math.abs(Math.sin(s * 2.3) * Math.sin(s * 0.9 + 1))
       : 0.45 + 0.45 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 1.7));
