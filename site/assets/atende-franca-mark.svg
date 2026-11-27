@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-  <title>Atende Franca — conversa e sinal de voz</title>
-  <rect width="48" height="48" rx="14" fill="#1DDD63"/>
-  <path d="M15 11h18a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H26l-9 7v-7h-2a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8Z" fill="#fff"/>
-  <path d="M15 23h4l3-7 5 14 3-7h4" stroke="#0E8A3C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <title>Atende Franca — duas conversas</title>
+  <rect width="48" height="48" rx="14" fill="#0F1310"/>
+  <rect x="18" y="8" width="23" height="19" rx="9" fill="#F4F7F5"/>
+  <path d="M35 25.5 L41 33 L30.5 27.5 Z" fill="#F4F7F5"/>
+  <path d="M12 38.5 L6.8 43.6 L18 39.5 Z" fill="#0F1310"/>
+  <rect x="5.4" y="16.4" width="26.2" height="22.2" rx="11" fill="#0F1310"/>
+  <rect x="7" y="18" width="23" height="19" rx="9" fill="#1DDD63"/>
+  <path d="M13 35.5 L7.8 42 L18 36.4 Z" fill="#1DDD63"/>
+  <ellipse cx="14.5" cy="23" rx="4.2" ry="1.9" fill="#fff" opacity=".3" transform="rotate(-18 14.5 23)"/>
 </svg>
