@@ -1,0 +1,90 @@
+/* Seção SDR: a Bina conversa, qualifica e leva à proposta. Vidro no padrão do site. */
+.sdr { --sdr-ink: #0f1a17; --sdr-muted: #4f5d58; --sdr-green: #1DDD63; --sdr-deep: #0b3b2c;
+  --sdr-ease: cubic-bezier(.32, .72, 0, 1); position: relative; padding-block: clamp(96px, 12vw, 168px); overflow: hidden; }
+.sdr-field { position: absolute; inset: 0; z-index: -1; background:
+  radial-gradient(60% 55% at 78% 40%, rgba(29, 221, 99, .16), transparent 70%),
+  radial-gradient(45% 50% at 10% 85%, rgba(33, 103, 107, .14), transparent 70%), #f4f1ea; }
+.sdr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.sdr-copy h2 { font-size: clamp(38px, 4.4vw, 64px); line-height: 1.02; letter-spacing: -.035em; margin: 0 0 22px; color: var(--sdr-ink); }
+.sdr-copy h2 em { font-style: normal; color: #0E8A3C; }
+.sdr-copy > p { font-size: 17px; line-height: 1.6; color: var(--sdr-muted); max-width: 470px; margin: 0 0 34px; }
+.sdr-steps { list-style: none; margin: 0 0 36px; padding: 0; display: grid; gap: 10px; max-width: 480px; }
+.sdr-steps li { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: center; padding: 12px 16px 12px 12px;
+  border-radius: 20px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(15, 26, 23, .04);
+  transition: transform .6s var(--sdr-ease), background .6s var(--sdr-ease); }
+.sdr-steps li.is-on { background: rgba(255, 255, 255, .92); transform: translateX(6px); }
+.sdr-steps i { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: rgba(29, 221, 99, .14); color: #0E8A3C; }
+.sdr-steps i svg { width: 19px; height: 19px; }
+.sdr-steps b { display: block; font-size: 15px; color: var(--sdr-ink); }
+.sdr-steps span { font-size: 13.5px; color: var(--sdr-muted); }
+.sdr-cta { display: inline-flex; align-items: center; gap: 14px; padding: 8px 8px 8px 24px; border-radius: 999px; background: var(--sdr-ink); color: #fff;
+  font-weight: 600; font-size: 15px; text-decoration: none; transition: transform .5s var(--sdr-ease); }
+.sdr-cta:active { transform: scale(.98); }
+.sdr-cta span { width: 38px; height: 38px; border-radius: 50%; background: var(--sdr-green); color: #062B15; display: grid; place-items: center;
+  transition: transform .5s var(--sdr-ease); }
+.sdr-cta:hover span { transform: translate(2px, -2px) scale(1.05); }
+
+/* Aparelho em vidro: casca externa + núcleo interno */
+.sdr-shell { padding: 8px; border-radius: 36px; background: rgba(255, 255, 255, .38); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7), 0 40px 80px -40px rgba(11, 59, 44, .45);
+  backdrop-filter: blur(18px) saturate(1.3); -webkit-backdrop-filter: blur(18px) saturate(1.3); }
+.sdr-core { border-radius: 28px; overflow: hidden; background: linear-gradient(160deg, #0c2a21 0%, #07130f 100%); color: #eaf6ef;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, .14); display: grid; grid-template-rows: auto 1fr auto; min-height: 560px; }
+.sdr-top { display: flex; align-items: center; gap: 14px; padding: 18px 20px; }
+.sdr-top img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 12%; background: #e9f3ee; }
+.sdr-top b { display: block; font-size: 15px; }
+.sdr-top small { font-size: 12.5px; color: #9fb9ad; display: flex; align-items: center; gap: 6px; }
+.sdr-top small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sdr-green); box-shadow: 0 0 0 4px rgba(29, 221, 99, .18); }
+.sdr-demo-tag { margin-left: auto; font-size: 11.5px; padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #cfe3d8; }
+
+.sdr-stage { display: grid; grid-template-columns: 170px 1fr; gap: 6px; padding: 6px 20px 10px; min-height: 0; }
+.sdr-orb-wrap { display: grid; place-items: center; align-content: start; padding-top: 18px; gap: 14px; }
+.sdr-orb { --lvl: 0; position: relative; width: 132px; height: 132px; }
+.sdr-orb::before, .sdr-orb::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1px solid rgba(29, 221, 99, .28);
+  transform: scale(calc(1 + var(--lvl) * .22)); opacity: calc(.25 + var(--lvl) * .7); transition: transform .18s var(--sdr-ease), opacity .18s; }
+.sdr-orb::after { inset: -30px; border-color: rgba(29, 221, 99, .14); transform: scale(calc(1 + var(--lvl) * .35)); }
+.sdr-orb-core { position: absolute; inset: 0; border-radius: 50%; transform: scale(calc(1 + var(--lvl) * .08)); transition: transform .14s var(--sdr-ease);
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, .85) 0 8%, transparent 30%),
+    radial-gradient(circle at 50% 55%, #3df5a0 0%, #1DDD63 35%, #0b8f4a 70%, #063b23 100%);
+  box-shadow: inset 0 -12px 24px rgba(0, 0, 0, .35), inset 0 6px 14px rgba(255, 255, 255, .25), 0 0 48px rgba(29, 221, 99, calc(.25 + var(--lvl) * .5)); }
+.sdr-orb-state { font-size: 12.5px; color: #9fb9ad; min-height: 16px; }
+
+.sdr-chat { display: flex; flex-direction: column; gap: 10px; padding: 14px 0 6px; overflow: hidden; max-height: 390px; justify-content: flex-end;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 56px); mask-image: linear-gradient(to bottom, transparent 0, #000 56px); }
+.sdr-msg { max-width: 88%; padding: 11px 14px; border-radius: 18px; font-size: 14px; line-height: 1.45; opacity: 0; transform: translateY(14px);
+  transition: opacity .6s var(--sdr-ease), transform .6s var(--sdr-ease); }
+.sdr-msg.is-in { opacity: 1; transform: none; }
+.sdr-msg.bina { background: rgba(255, 255, 255, .09); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08); border-bottom-left-radius: 6px; align-self: flex-start; }
+.sdr-msg.cliente { background: var(--sdr-green); color: #062B15; border-bottom-right-radius: 6px; align-self: flex-end; font-weight: 500; }
+.sdr-msg small { display: block; font-size: 11px; opacity: .6; margin-bottom: 3px; }
+.sdr-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 2px; opacity: 0; transform: translateY(14px); transition: opacity .6s var(--sdr-ease), transform .6s var(--sdr-ease); }
+.sdr-actions.is-in { opacity: 1; transform: none; }
+.sdr-actions a { padding: 9px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 600; text-decoration: none; color: #eaf6ef;
+  background: rgba(255, 255, 255, .08); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); transition: background .4s var(--sdr-ease), transform .4s var(--sdr-ease); }
+.sdr-actions a:first-child { background: var(--sdr-green); color: #062B15; box-shadow: none; }
+.sdr-actions a:hover { transform: translateY(-2px); }
+.sdr-actions a:focus-visible, .sdr-cta:focus-visible, .sdr-replay:focus-visible { outline: 3px solid var(--sdr-green); outline-offset: 3px; }
+
+.sdr-bar { display: flex; align-items: center; gap: 12px; margin: 10px 14px 14px; padding: 8px 8px 8px 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.sdr-bars { display: flex; gap: 3px; align-items: center; height: 22px; }
+.sdr-bars b { width: 3px; height: 22px; border-radius: 3px; background: var(--sdr-green); transform: scaleY(.2); transition: transform .12s linear; }
+.sdr-time { font-variant-numeric: tabular-nums; font-size: 13.5px; color: #cfe3d8; }
+.sdr-replay { margin-left: auto; border: 0; cursor: pointer; padding: 10px 16px; border-radius: 999px; background: #fff; color: #0f1a17; font-weight: 600; font-size: 13.5px;
+  transition: transform .4s var(--sdr-ease); }
+.sdr-replay:active { transform: scale(.97); }
+.sdr-note { font-size: 12.5px; color: var(--sdr-muted); margin-top: 14px; text-align: center; }
+
+@media (max-width: 900px) {
+  .sdr-grid { grid-template-columns: 1fr; }
+  .sdr-stage { grid-template-columns: 1fr; }
+  .sdr-orb-wrap { grid-auto-flow: column; justify-content: start; padding-top: 6px; }
+  .sdr-orb { width: 64px; height: 64px; }
+  .sdr-orb::after { inset: -16px; }
+  .sdr-orb::before { inset: -8px; }
+  .sdr-core { min-height: 0; }
+  .sdr-steps li.is-on { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sdr-msg, .sdr-actions { opacity: 1; transform: none; transition: none; }
+  .sdr-orb-core, .sdr-orb::before, .sdr-orb::after, .sdr-bars b { transition: none; }
+}
