@@ -29,10 +29,10 @@ const iconPaths = {
   building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h2m2 0h2M9 10h2m2 0h2M9 14h2m2 0h2M9 22v-4h6v4"/>'
 };
 
-const brandMark = '<svg aria-hidden="true" viewBox="0 0 48 48" fill="none"><defs><radialGradient id="afG" gradientUnits="userSpaceOnUse" cx="15" cy="17" r="21"><stop offset="0" stop-color="#0B6E4F"/><stop offset=".62" stop-color="#087F58"/><stop offset=".86" stop-color="#14C98A"/><stop offset="1" stop-color="#3DF5B0"/></radialGradient><linearGradient id="afW" gradientUnits="userSpaceOnUse" x1="32" y1="12" x2="34" y2="40"><stop offset="0" stop-color="#F4F4F4"/><stop offset="1" stop-color="#9A9D9B"/></linearGradient><clipPath id="afC"><circle cx="18" cy="21.5" r="15.5"/></clipPath></defs><path d="M37 39 L42.5 42 L42 35.5 Z" fill="url(#afW)"/><circle cx="32.5" cy="26" r="14" fill="url(#afW)"/><circle cx="32.5" cy="26" r="13.7" stroke="#fff" stroke-opacity=".5" stroke-width=".5"/><path d="M6.5 31.8 L4.5 38.8 L14 36.3 Z" fill="url(#afG)" fill-opacity=".92"/><circle cx="18" cy="21.5" r="15.5" fill="url(#afG)" fill-opacity=".92"/><g clip-path="url(#afC)"><circle cx="32.5" cy="26" r="14" fill="#7DF2C4" fill-opacity=".38"/><circle cx="32.5" cy="26" r="13.8" stroke="#A8FFD9" stroke-opacity=".85" stroke-width=".7"/></g><circle cx="18" cy="21.5" r="15.2" stroke="#7BFFC8" stroke-opacity=".75" stroke-width=".6"/><path d="M8 14 Q12 8 20 7.5" stroke="#fff" stroke-opacity=".6" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const brandImage = '<img src="assets/atende-franca-mark.svg" width="48" height="48" alt="" decoding="async">';
 
 function iconMarkup(name) {
-  if (name === 'brand') return brandMark;
+  if (name === 'brand') return brandImage;
   return `<svg viewBox="0 0 24 25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.spark}</svg>`;
 }
 

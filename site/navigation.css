@@ -881,3 +881,8 @@
 .contact-line a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer-contact { font-size: 12px; }
 .footer-contact a, #brief-status a { text-decoration: underline; text-underline-offset: 3px; }
+.site-header .brand-icon { width: 44px; height: 44px; }
+.site-header .brand-icon img, .footer-brand i img { width: 100%; height: 100%; display: block; }
+.site-header .brand-icon svg, .site-header .brand-icon img { filter: none; }
+.footer-brand i { width: 34px; height: 34px; display: inline-block; flex: none; }
+@media (max-width: 760px) { .site-header .brand-icon { width: 38px; height: 38px; } }
