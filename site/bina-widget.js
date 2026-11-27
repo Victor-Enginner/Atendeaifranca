@@ -130,7 +130,10 @@
 
   async function ligarReal() {
     mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
-    pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
+    // Servidores ICE vêm do servidor da Bina (inclui o TURN do Metered em produção).
+    let iceServers = [{ urls: 'stun:stun.l.google.com:19302' }];
+    try { const r = await fetch(`${API}/api/ice`); if (r.ok) iceServers = (await r.json()).iceServers || iceServers; } catch (e) { /* segue com STUN */ }
+    pc = new RTCPeerConnection({ iceServers });
     senderMic = pc.addTransceiver(mic.getAudioTracks()[0], { direction: 'sendrecv' }).sender;
     pc.addTransceiver('video', { direction: 'sendrecv' });
     pc.createDataChannel('chat');
