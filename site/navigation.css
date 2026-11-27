@@ -912,3 +912,9 @@
 .hero-squad .squad-agent.is-foco { translate: 0 -8px; scale: 1.025; }
 .hero-squad .squad-samuel.is-foco, .hero-squad .squad-luma.is-foco { filter: drop-shadow(0 26px 34px rgba(7, 28, 22, .3)) saturate(1); }
 @media (prefers-reduced-motion: reduce) { .hero-squad .squad-agent.is-foco { translate: 0 0; scale: 1; } }
+
+/* Rodapé: links legais e espaço para o widget flutuante não cobrir o conteúdo */
+.footer { flex-wrap: wrap; padding-bottom: 120px; }
+.footer-legal { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-legal a:hover { color: var(--green-ink); }

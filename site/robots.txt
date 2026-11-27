@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://atende-ai-franca.netlify.app/sitemap.xml
