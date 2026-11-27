@@ -29,7 +29,10 @@ const iconPaths = {
   building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 6h2m2 0h2M9 10h2m2 0h2M9 14h2m2 0h2M9 22v-4h6v4"/>'
 };
 
+const brandMark = '<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1DDD63"/><path d="M15 11h18a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H26l-9 7v-7h-2a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8Z" fill="#fff"/><path d="M15 23h4l3-7 5 14 3-7h4" stroke="#0E8A3C" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 function iconMarkup(name) {
+  if (name === 'brand') return brandMark;
   return `<svg viewBox="0 0 24 25" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.spark}</svg>`;
 }
 

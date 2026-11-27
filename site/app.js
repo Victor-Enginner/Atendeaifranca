@@ -48,7 +48,9 @@ function configureMotion() {
     }
     gsap.matchMedia().add('(min-width: 761px)', () => {
       gsap.to('.human-glass', {y:20, ease:'none', scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:1}});
-      gsap.from('.site-preview', {rotateY:0, rotateX:0, y:25, ease:'none',scrollTrigger:{trigger:'.sites',start:'top bottom',end:'center center',scrub:1}});
+      if (document.querySelector('.site-preview') && document.querySelector('.sites')) {
+        gsap.from('.site-preview', {rotateY:0, rotateX:0, y:25, ease:'none',scrollTrigger:{trigger:'.sites',start:'top bottom',end:'center center',scrub:1}});
+      }
     });
   });
 }
@@ -75,11 +77,22 @@ const examples = {
 document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
   document.querySelector('#demo-message').textContent = examples[button.dataset.example];
 }));
-document.querySelector('#brief-form').addEventListener('submit', event => {
+const briefForm = document.querySelector('#brief-form');
+briefForm.addEventListener('submit', async event => {
   event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const content = `BRIEFING — ATENDE FRANCA\n\nNegócio: ${data.get('company')}\nInteresse: ${data.get('service')}\n\nRotina e objetivos:\n${data.get('need')}\n\nDocumento preparado localmente. Não enviado.\n`;
-  const url = URL.createObjectURL(new Blob([content], {type:'text/plain;charset=utf-8'}));
-  const link = document.createElement('a');link.href = url;link.download = 'meu-briefing-atende-franca.txt';link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  const status = document.querySelector('#brief-status');
+  const submit = briefForm.querySelector('[type="submit"]');
+  submit.disabled = true;
+  status.textContent = 'Enviando…';
+  try {
+    const body = new URLSearchParams(new FormData(briefForm)).toString();
+    const response = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    briefForm.reset();
+    status.textContent = 'Briefing enviado. Respondemos pelo WhatsApp ou e-mail que você informou.';
+  } catch (error) {
+    status.innerHTML = 'Não consegui enviar agora. <a href="https://wa.me/5516982141822" target="_blank" rel="noopener">Chame no WhatsApp</a> ou escreva para victorengenheiroai@gmail.com.';
+  } finally {
+    submit.disabled = false;
+  }
 });

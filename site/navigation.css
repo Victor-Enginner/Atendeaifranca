@@ -872,3 +872,12 @@
     display: none;
   }
 }
+
+/* Atende Franca: símbolo verde e branco (original) e linhas de contato */
+.site-header .brand-icon { background: none; box-shadow: none; padding: 0; border-radius: 0; width: 38px; height: 38px; }
+.site-header .brand-icon svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 6px 14px rgba(29, 221, 99, 0.28)); }
+@media (max-width: 760px) { .site-header .brand-icon { width: 32px; height: 32px; padding: 0; } }
+.contact-line { margin: 18px 0 0; font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+.contact-line a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer-contact { font-size: 12px; }
+.footer-contact a, #brief-status a { text-decoration: underline; text-underline-offset: 3px; }

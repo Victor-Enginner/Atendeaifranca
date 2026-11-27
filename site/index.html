@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f7f3eb">
   <title>Atende Franca — IA, Voz, Sites e Sistemas para Empresas, Instituições e Órgãos Públicos</title>
   <meta name="description" content="Atendimento inteligente com IA por voz e mensagens, criação de sites, portais institucionais e sistemas sob medida para empresas e órgãos públicos. Conheça Bina, Samuel e Luma.">
-  <link rel="icon" href="assets/atende-franca-symbol.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/atende-franca-mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="version-one.css">
   <link rel="stylesheet" href="commercial.css">
@@ -481,7 +481,7 @@
       <a class="nav-direct" href="#conversa">Contato</a>
     </nav>
 
-    <a class="button header-cta specialist-cta magnetic" href="#conversa">
+    <a class="button header-cta specialist-cta magnetic" href="https://wa.me/5516982141822?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atende%20Franca%20e%20quero%20conversar%20sobre%20atendimento%20com%20IA%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
       Falar com especialista <i data-icon="arrow"></i>
     </a>
   </header>
@@ -515,6 +515,9 @@
           </a>
           <a class="text-link" href="#central">
             Explorar aplicações ao vivo <span aria-hidden="true">↓</span>
+          </a>
+          <a class="text-link" href="https://wa.me/5516982141822?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atende%20Franca%20e%20quero%20conversar%20sobre%20atendimento%20com%20IA%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
+            Falar no WhatsApp <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -2105,13 +2108,14 @@
         <h2>O que podemos<br><em>simplificar juntos?</em></h2>
         <p>Conte qual rotina comercial, institucional ou de atendimento ao cidadão você quer transformar. Prepare seu briefing em 1 minuto ou fale com um especialista.</p>
         <div class="actions" style="margin-top:22px">
-          <button class="button primary magnetic" id="open-contact" type="button">
-            Preparar meu briefing agora <span aria-hidden="true">↗</span>
-          </button>
-          <a class="button" href="#bina-voice" style="color:#fff;border-color:rgba(255,255,255,0.28)">
-            Rever demonstração da Bina
+          <a class="button primary magnetic" href="https://wa.me/5516982141822?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Atende%20Franca%20e%20quero%20conversar%20sobre%20atendimento%20com%20IA%20para%20a%20minha%20empresa." target="_blank" rel="noopener">
+            Chamar no WhatsApp <span aria-hidden="true">↗</span>
           </a>
+          <button class="button" id="open-contact" type="button" style="color:#fff;border-color:rgba(255,255,255,0.28)">
+            Enviar um briefing
+          </button>
         </div>
+        <p class="contact-line">WhatsApp <a href="https://wa.me/5516982141822" target="_blank" rel="noopener">(16) 98214-1822</a> · <a href="mailto:victorengenheiroai@gmail.com">victorengenheiroai@gmail.com</a></p>
       </div>
       <div class="final-cta-visual">
         <img src="assets/welcome.webp" width="1000" height="650" alt="Bina convida ao próximo passo do projeto" loading="lazy">
@@ -2125,6 +2129,7 @@
     <i data-icon="brand"></i>
     <span><strong>atende franca</strong><br>Pessoas no centro. IA ao seu lado · Comercial, Institucional e Setor Público.</span>
   </span>
+  <span class="footer-contact"><a href="https://wa.me/5516982141822" target="_blank" rel="noopener">WhatsApp (16) 98214-1822</a> · <a href="mailto:victorengenheiroai@gmail.com">victorengenheiroai@gmail.com</a></span>
   <span class="version-pill"><span class="dot"></span> Demonstrações identificadas com transparência</span>
   <button id="motion-toggle" type="button" aria-pressed="false">Pausar movimento</button>
 </footer>
@@ -2146,9 +2151,14 @@
   <button class="close" data-close aria-label="Fechar briefing">×</button>
   <div class="eyebrow"><span class="dot"></span> SEU PRÓXIMO PROJETO</div>
   <h2>Prepare seu briefing.</h2>
-  <form id="brief-form">
+  <form id="brief-form" name="briefing" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="briefing">
+    <p hidden><label>Não preencha este campo <input name="bot-field"></label></p>
     <label>Empresa, Instituição ou Órgão Público
       <input name="company" required maxlength="120" placeholder="Ex.: Clínica Vida, Empresa ABC ou Secretaria Municipal">
+    </label>
+    <label>WhatsApp ou e-mail para retorno
+      <input name="contact" required maxlength="120" placeholder="Ex.: (16) 99999-9999 ou nome@empresa.com.br">
     </label>
     <label>Qual é o perfil e frente principal?
       <select name="service">
@@ -2162,8 +2172,8 @@
     <label>Qual rotina, canal ou atendimento precisa melhorar?
       <textarea name="need" required maxlength="2000" rows="3" placeholder="Descreva os canais desejados, principais dúvidas do público e sistemas que utiliza..."></textarea>
     </label>
-    <button class="button primary" type="submit">Baixar meu briefing estruturado ↓</button>
-    <p class="caption">O documento é gerado localmente no seu dispositivo com o resumo pronto para envio.</p>
+    <button class="button primary" type="submit">Enviar briefing ↗</button>
+    <p class="caption" id="brief-status" role="status" aria-live="polite">Seu briefing chega direto à equipe da Atende Franca. Usamos os dados só para responder ao seu contato.</p>
   </form>
 </dialog>
 
