@@ -9,7 +9,7 @@
   const barras = [...raiz.querySelectorAll('.vo-bars b')];
   const pill = window.criarThinkingPill ? window.criarThinkingPill(raiz.querySelector('.sdr-pill'), { label: 'Pronta', width: 200, active: false }) : null;
   let modo = 'idle', pensando = false, pontos = null;
-  const pegarPontos = () => pontos || (pontos = window.criarOrbPontos ? window.criarOrbPontos(raiz.querySelector('.vo-dots'), { tamanho: 200 }) : null);
+  const pegarPontos = () => pontos || (pontos = window.criarOrbPontos ? window.criarOrbPontos(raiz.querySelector('.vo-dots'), { tamanho: 110 }) : null);
   const estado = { set textContent(t) {
     if (!pill) return;
     pill.setLabel(t);

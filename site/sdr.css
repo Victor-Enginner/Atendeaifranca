@@ -128,3 +128,12 @@
 .vo-dots { position: relative; width: 200px; height: 200px; display: block; transform: scale(calc(1 + var(--lvl) * .06)); }
 .vo .vo-glow { opacity: calc(.18 + var(--lvl) * .3); }
 .vo.is-idle .vo-glow { opacity: .12; }
+
+/* Orbe da seção SDR menor (pedido: estava grande demais na página) */
+#bina-sdr .vo { width: 110px; height: 110px; }
+#bina-sdr .vo-dots { width: 110px; height: 110px; }
+#bina-sdr .vo-ring1 { inset: 8px; }
+#bina-sdr .vo-ring2 { inset: 20px; }
+#bina-sdr .vo-glow { filter: blur(18px); }
+#bina-sdr .vo-bars { height: 24px; }
+#bina-sdr .vo-bars b { height: 24px; }
