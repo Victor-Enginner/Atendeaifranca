@@ -1,11 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
   <title>Atende Franca — duas conversas</title>
-  <rect width="48" height="48" rx="14" fill="#0F1310"/>
-  <rect x="18" y="8" width="23" height="19" rx="9" fill="#F4F7F5"/>
-  <path d="M35 25.5 L41 33 L30.5 27.5 Z" fill="#F4F7F5"/>
-  <path d="M12 38.5 L6.8 43.6 L18 39.5 Z" fill="#0F1310"/>
-  <rect x="5.4" y="16.4" width="26.2" height="22.2" rx="11" fill="#0F1310"/>
-  <rect x="7" y="18" width="23" height="19" rx="9" fill="#1DDD63"/>
-  <path d="M13 35.5 L7.8 42 L18 36.4 Z" fill="#1DDD63"/>
-  <ellipse cx="14.5" cy="23" rx="4.2" ry="1.9" fill="#fff" opacity=".3" transform="rotate(-18 14.5 23)"/>
+  <defs>
+    <linearGradient id="afTile" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#151B18"/><stop offset="1" stop-color="#0A0D0B"/></linearGradient>
+    <linearGradient id="afGreen" x1="10" y1="18" x2="30" y2="38" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#7CF5AB"/><stop offset=".45" stop-color="#1DDD63"/><stop offset="1" stop-color="#0B8F3F"/></linearGradient>
+    <linearGradient id="afWhite" x1="22" y1="8" x2="40" y2="28" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#B9C6BF"/></linearGradient>
+    <linearGradient id="afGloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="14" fill="url(#afTile)"/>
+  <rect x=".5" y=".5" width="47" height="47" rx="13.5" stroke="#fff" stroke-opacity=".12"/>
+  <path d="M36 25.2 L42 32 L31.2 27.6 Z" fill="url(#afWhite)" opacity=".92"/>
+  <ellipse cx="31" cy="17.5" rx="11.5" ry="9.6" fill="url(#afWhite)" opacity=".92"/>
+  <ellipse cx="31" cy="17.5" rx="11.1" ry="9.2" stroke="#fff" stroke-opacity=".7" stroke-width=".8"/>
+  <ellipse cx="29" cy="12.6" rx="6.2" ry="2.6" fill="url(#afGloss)" opacity=".7"/>
+  <path d="M13.4 34.6 L7.4 43.8 L21.6 37.4 Z" fill="#0A0D0B"/>
+  <ellipse cx="19" cy="27.5" rx="14.2" ry="11.8" fill="#0A0D0B"/>
+  <path d="M14.4 35 L9 42.5 L21 36.8 Z" fill="url(#afGreen)"/>
+  <ellipse cx="19" cy="27.5" rx="12.6" ry="10.2" fill="url(#afGreen)"/>
+  <ellipse cx="19" cy="27.5" rx="12.2" ry="9.8" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
+  <ellipse cx="15.8" cy="21.8" rx="7" ry="3" fill="url(#afGloss)" transform="rotate(-14 15.8 21.8)"/>
 </svg>
