@@ -906,3 +906,9 @@
 
 /* A entrada de voz agora é o widget flutuante da Bina (bina-widget.js); a cápsula antiga do hero sai para não duplicar. */
 .hero-glass-console { display: none !important; }
+
+/* Squad: só o agente sob o mouse se move (sobe um pouco e ganha luz); os outros ficam parados */
+.hero-squad .squad-agent { translate: 0 0; scale: 1; transition: translate .6s cubic-bezier(.32,.72,0,1), scale .6s cubic-bezier(.32,.72,0,1), filter .6s cubic-bezier(.32,.72,0,1); transform-origin: 50% 100%; }
+.hero-squad .squad-agent.is-foco { translate: 0 -8px; scale: 1.025; }
+.hero-squad .squad-samuel.is-foco, .hero-squad .squad-luma.is-foco { filter: drop-shadow(0 26px 34px rgba(7, 28, 22, .3)) saturate(1); }
+@media (prefers-reduced-motion: reduce) { .hero-squad .squad-agent.is-foco { translate: 0 0; scale: 1; } }

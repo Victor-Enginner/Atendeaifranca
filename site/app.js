@@ -9,9 +9,11 @@ let motionContext;
 const motionButton = document.querySelector('#motion-toggle');
 const stage = document.querySelector('.human-stage');
 const pivot = document.querySelector('.human-portrait-pivot');
+const agentes = [...document.querySelectorAll('.hero-squad .squad-agent')];
 const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
 function resetPointer() {
   pivot.style.transform = '';
+  agentes.forEach(a => a.classList.remove('is-foco'));
   document.querySelectorAll('.magnetic').forEach(el => el.style.transform = '');
 }
 document.querySelectorAll('.magnetic').forEach(el => {
@@ -30,7 +32,13 @@ stage.addEventListener('pointermove', event => {
   const rect = stage.getBoundingClientRect();
   const nx = clamp((event.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
   const ny = clamp((event.clientY - rect.top) / rect.height * 2 - 1, -1, 1);
-  pivot.style.transform = `translate(${nx * 3}px,${ny * 3}px) rotate(${nx * 1.5}deg)`;
+  // Um agente por vez: só quem está sob o mouse reage; os outros ficam parados.
+  let foco = null;
+  for (const a of agentes) {
+    const r = a.getBoundingClientRect();
+    if (event.clientX >= r.left + r.width * .18 && event.clientX <= r.right - r.width * .18 && event.clientY >= r.top && event.clientY <= r.bottom) foco = a;
+  }
+  agentes.forEach(a => a.classList.toggle('is-foco', a === foco));
 });
 pivot.style.transition = 'transform 350ms ease-out';
 stage.addEventListener('pointerleave', resetPointer);
