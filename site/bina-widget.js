@@ -7,13 +7,14 @@
   const API = (script && script.dataset.api || '').replace(/\/$/, '');
   const WA = (script && script.dataset.whatsapp) || '5516982141822';
   const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
-  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'bina-widget.css'; document.head.append(css);
+  const css = document.createElement('link'); css.rel = 'stylesheet'; css.href = base + 'bina-widget.css?v=3'; document.head.append(css);
 
   const ic = {
     tel: '<path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" fill="currentColor"/>',
     desligar: '<path d="M12 9c-1.6 0-3.15.25-4.6.72v3.1a1 1 0 0 1-.56.9 11.5 11.5 0 0 0-2.66 1.85 1 1 0 0 1-1.41 0L.3 13.13a1 1 0 0 1 0-1.41A16.9 16.9 0 0 1 12 7c4.4 0 8.4 1.7 11.7 4.72a1 1 0 0 1 0 1.41l-2.47 2.44a1 1 0 0 1-1.41 0 11.3 11.3 0 0 0-2.66-1.85 1 1 0 0 1-.56-.9v-3.1A15 15 0 0 0 12 9z" fill="currentColor"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     abrir: '<path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+    seta: '<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     fechar: '<path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     agenda: '<rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 3v4M16 3v4M3.5 10h17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
   };
@@ -43,12 +44,14 @@
       </div>
       <button class="bw-nav" type="button">Navegar enquanto conversa</button>
     </div>
+    <div class="bw-devs bw-glass" role="listbox" aria-label="Microfones" hidden></div>
     <div class="bw-row">
       <div class="bw-pill bw-glass">
         <div class="bw-ava"><img src="${base}assets/bina.webp" alt=""></div>
         <div class="bw-info"><b>Bina · Atende Franca</b><span>📞 Atendimento 24h</span></div>
         <div class="bw-live"><span class="bw-time">00:00</span><span class="bw-mini-bars" aria-hidden="true">${'<b></b>'.repeat(6)}</span></div>
         <button class="bw-btn bw-mute" type="button" aria-pressed="false" aria-label="Silenciar microfone">${svg('mic')}</button>
+        <button class="bw-btn bw-dev" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Escolher microfone">${svg('seta')}</button>
         <button class="bw-btn bw-hang" type="button" aria-label="Desligar">${svg('desligar')}</button>
         <button class="bw-btn bw-open" type="button" aria-label="Abrir a conversa" aria-controls="bw-panel">${svg('abrir')}</button>
         <button class="bw-btn bw-call" type="button" aria-label="Ligar para a Bina">${svg('tel')}</button>
@@ -100,22 +103,53 @@
     relogio = setInterval(() => { const s = Math.floor((performance.now() - inicio) / 1000); $('.bw-time').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 500);
   }
 
+  let senderMic = null, trocarAnalise = () => {};
+  const virtual = /fxsound|aux|stereo mix|mixagem|virtual|cable|loopback/i;
+  async function trocarMicrofone(deviceId, aviso) {
+    const novo = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: deviceId }, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+    const faixa = novo.getAudioTracks()[0];
+    if ($('.bw-mute').getAttribute('aria-pressed') === 'true') faixa.enabled = false;
+    await senderMic?.replaceTrack(faixa);
+    mic?.getTracks().forEach((t) => t.stop()); mic = novo; trocarAnalise(faixa);
+    falar('info', aviso || `Microfone: ${faixa.label || 'selecionado'}`);
+  }
+  async function listarMicrofones() {
+    const lista = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === 'audioinput' && d.deviceId !== 'default' && d.deviceId !== 'communications');
+    const atual = mic?.getAudioTracks()[0]?.getSettings().deviceId;
+    const box = $('.bw-devs'); box.innerHTML = '';
+    lista.forEach((d) => {
+      const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'option');
+      b.setAttribute('aria-selected', String(d.deviceId === atual)); b.textContent = d.label || 'Microfone';
+      b.onclick = async () => { box.hidden = true; $('.bw-dev').setAttribute('aria-expanded', 'false'); await trocarMicrofone(d.deviceId); };
+      box.append(b);
+    });
+    return lista;
+  }
+
   async function ligarReal() {
     mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
     pc = new RTCPeerConnection({ iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] });
-    pc.addTransceiver(mic.getAudioTracks()[0], { direction: 'sendrecv' });
+    senderMic = pc.addTransceiver(mic.getAudioTracks()[0], { direction: 'sendrecv' }).sender;
     pc.addTransceiver('video', { direction: 'sendrecv' });
     pc.createDataChannel('chat');
     const audio = new Audio(); audio.autoplay = true;
     actx = new (window.AudioContext || window.webkitAudioContext)();
     const analisar = (tr) => { const a = actx.createAnalyser(); a.fftSize = 512; actx.createMediaStreamSource(new MediaStream([tr])).connect(a); return a; };
-    const aVoce = analisar(mic.getAudioTracks()[0]); let aBina = null;
+    let aVoce = analisar(mic.getAudioTracks()[0]); let aBina = null;
+    trocarAnalise = (faixa) => { aVoce = analisar(faixa); };
     const buf = new Float32Array(512);
     const rms = (a) => { if (!a) return 0; a.getFloatTimeDomainData(buf); let s = 0; for (const v of buf) s += v * v; return Math.sqrt(s / buf.length); };
     medir = () => ({ bina: rms(aBina), voce: $('.bw-mute').getAttribute('aria-pressed') === 'true' ? 0 : rms(aVoce) });
     pc.ontrack = (e) => { if (e.track.kind === 'audio') { audio.srcObject = new MediaStream([e.track]); audio.play().catch(() => {}); aBina = analisar(e.track); } };
     pc.onconnectionstatechange = () => {
-      if (pc?.connectionState === 'connected') { el.dataset.estado = 'ligado'; relogioStart(); estado('Pode falar'); falar('info', 'Ligação ao vivo com a Bina'); acts.hidden = false; }
+      if (pc?.connectionState === 'connected') { el.dataset.estado = 'ligado'; relogioStart(); estado('Pode falar'); falar('info', 'Ligação ao vivo com a Bina'); acts.hidden = false;
+        listarMicrofones().then((lista) => {
+          const atual = mic?.getAudioTracks()[0];
+          if (atual && virtual.test(atual.label)) {
+            const real = lista.find((d) => !virtual.test(d.label));
+            if (real) trocarMicrofone(real.deviceId, `Troquei para o microfone "${real.label}", porque "${atual.label}" é um dispositivo virtual.`);
+          }
+        }).catch(() => {}); }
       if (['failed', 'closed'].includes(pc?.connectionState)) desligar();
     };
     await pc.setLocalDescription(await pc.createOffer());
@@ -134,7 +168,7 @@
   ];
   const esperar = (ms) => new Promise((ok) => timers.push(setTimeout(ok, reduz ? 0 : ms)));
   async function ligarDemo() {
-    demo = true; tag.hidden = false; el.dataset.estado = 'ligado'; relogioStart();
+    demo = true; el.dataset.demo = 'sim'; tag.hidden = false; el.dataset.estado = 'ligado'; relogioStart();
     falar('info', 'Demonstração: conversa de exemplo, sem ligação real.');
     for (const [quem, texto] of roteiro) {
       if (el.dataset.estado === 'ocioso') return;
@@ -158,9 +192,9 @@
     mic?.getTracks().forEach((t) => t.stop()); mic = null; actx?.close(); actx = null; medir = () => ({ bina: 0, voce: 0 });
   }
   function desligar() {
-    timers.forEach(clearTimeout); timers = []; limparLigacao(); demo = false; tag.hidden = true;
+    timers.forEach(clearTimeout); timers = []; limparLigacao(); demo = false; delete el.dataset.demo; tag.hidden = true;
     clearInterval(relogio); $('.bw-time').textContent = '00:00'; $('.bw-mute').setAttribute('aria-pressed', 'false');
-    el.dataset.estado = 'ocioso'; estado('Pronta');
+    el.dataset.estado = 'ocioso'; estado('Pronta'); $('.bw-devs').hidden = true; senderMic = null;
   }
 
   el.addEventListener('click', (e) => {
@@ -169,6 +203,10 @@
     else if (b.classList.contains('bw-hang')) { desligar(); el.dataset.aberto = 'nao'; }
     else if (b.classList.contains('bw-open')) el.dataset.aberto = el.dataset.aberto === 'sim' ? 'nao' : 'sim';
     else if (b.classList.contains('bw-min') || b.classList.contains('bw-nav')) el.dataset.aberto = 'nao';
+    else if (b.classList.contains('bw-dev')) {
+      const box = $('.bw-devs'); const abrir = box.hidden;
+      if (abrir) listarMicrofones(); box.hidden = !abrir; b.setAttribute('aria-expanded', String(abrir));
+    }
     else if (b.classList.contains('bw-mute')) {
       const m = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', String(m));
       b.setAttribute('aria-label', m ? 'Ativar microfone' : 'Silenciar microfone'); mic?.getAudioTracks().forEach((t) => (t.enabled = !m));

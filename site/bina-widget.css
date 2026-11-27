@@ -92,3 +92,15 @@
   .bw-panel { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .bw-panel, .bw-msg { animation: none !important; } }
+
+/* Seletor de microfone (como na Toolzz): aparece só em chamada */
+.bw-dev { width: 30px; }
+.bw-dev svg { width: 15px; height: 15px; }
+.bw[data-estado="ocioso"] .bw-dev { display: none; }
+.bw-devs { align-self: flex-end; width: min(320px, calc(100vw - 40px)); border-radius: 20px; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
+.bw-devs::before { content: "Selecionar microfone"; font-size: 12px; color: #9ca3af; padding: 6px 10px 8px; }
+.bw-devs button { text-align: left; border: 0; background: none; color: #eaf6ef; font: inherit; font-size: 13px; padding: 10px 12px; border-radius: 12px; cursor: pointer;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bw-devs button:hover, .bw-devs button[aria-selected="true"] { background: rgba(255, 255, 255, .09); }
+.bw-devs button[aria-selected="true"]::before { content: "● "; color: var(--g); }
+.bw[data-demo="sim"] .bw-dev, .bw[data-demo="sim"] .bw-mute { display: none; }
