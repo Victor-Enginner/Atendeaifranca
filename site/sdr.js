@@ -8,11 +8,12 @@
   const barrasWrap = raiz.querySelector('.vo-bars');
   const barras = [...raiz.querySelectorAll('.vo-bars b')];
   const pill = window.criarThinkingPill ? window.criarThinkingPill(raiz.querySelector('.sdr-pill'), { label: 'Pronta', width: 200, active: false }) : null;
-  let modo = 'idle';
+  let modo = 'idle', pensando = false, pontos = null;
+  const pegarPontos = () => pontos || (pontos = window.criarOrbPontos ? window.criarOrbPontos(raiz.querySelector('.vo-dots'), { tamanho: 200 }) : null);
   const estado = { set textContent(t) {
     if (!pill) return;
     pill.setLabel(t);
-    pill.setActive(t === 'Pensando');
+    pill.setActive(t === 'Pensando'); pensando = t === 'Pensando';
     modo = t === 'Bina falando' ? 'speaking' : t === 'Ouvindo' ? 'listening' : 'idle';
     orb.classList.toggle('is-idle', modo === 'idle'); barrasWrap.classList.toggle('is-idle', modo === 'idle');
   } };
@@ -39,6 +40,7 @@
       : 0.45 + 0.45 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 1.7));
     nivel += ((reduz ? (modo === 'idle' ? 0 : 0.4) : alvoVo) - nivel) * 0.12;
     orb.style.setProperty('--lvl', nivel.toFixed(3));
+    const pp = pegarPontos(); if (pp) pp.set(nivel, pensando ? 'thinking' : modo);
     barras.forEach((b, i) => {
       const onda = Math.abs(Math.sin(s * (modo === 'speaking' ? 6 : 3) + i * 0.55)) * 0.7 + 0.3;
       b.style.transform = `scaleY(${(0.08 + nivel * onda * 0.92).toFixed(3)})`;

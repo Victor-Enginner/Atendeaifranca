@@ -123,3 +123,8 @@
   .vo { width: 160px; height: 160px; }
   .vo-core { width: 92px; height: 92px; }
 }
+
+/* Orbe pontilhado (mesmo do widget) no lugar da bola lisa */
+.vo-dots { position: relative; width: 200px; height: 200px; display: block; transform: scale(calc(1 + var(--lvl) * .06)); }
+.vo .vo-glow { opacity: calc(.18 + var(--lvl) * .3); }
+.vo.is-idle .vo-glow { opacity: .12; }
