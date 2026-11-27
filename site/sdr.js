@@ -71,7 +71,7 @@
       alvo = 0.05; estado.textContent = 'Pensando';
       await esperar(450);
     }
-    alvo = 0; rodando = false; inicio = 0; estado.textContent = 'Aguardando sua escolha';
+    alvo = 0; rodando = false; inicio = 0; estado.textContent = 'Sua vez';
   }
 
   requestAnimationFrame(animar);
