@@ -4,9 +4,18 @@
   if (!raiz) return;
   const chat = raiz.querySelector('.sdr-chat');
   const acoes = raiz.querySelector('.sdr-actions');
-  const orb = raiz.querySelector('.sdr-orb');
-  const estado = raiz.querySelector('.sdr-orb-state');
-  const barras = [...raiz.querySelectorAll('.sdr-bars b')];
+  const orb = raiz.querySelector('.vo');
+  const barrasWrap = raiz.querySelector('.vo-bars');
+  const barras = [...raiz.querySelectorAll('.vo-bars b')];
+  const pill = window.criarThinkingPill ? window.criarThinkingPill(raiz.querySelector('.sdr-pill'), { label: 'Pronta', width: 200, active: false }) : null;
+  let modo = 'idle';
+  const estado = { set textContent(t) {
+    if (!pill) return;
+    pill.setLabel(t);
+    pill.setActive(t === 'Pensando');
+    modo = t === 'Bina falando' ? 'speaking' : t === 'Ouvindo' ? 'listening' : 'idle';
+    orb.classList.toggle('is-idle', modo === 'idle'); barrasWrap.classList.toggle('is-idle', modo === 'idle');
+  } };
   const tempo = raiz.querySelector('.sdr-time');
   const passos = [...raiz.querySelectorAll('.sdr-steps li')];
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,27 +34,29 @@
   const marcar = (i) => passos.forEach((li, j) => li.classList.toggle('is-on', j === i));
 
   function animar(t) {
-    nivel += (alvo - nivel) * 0.18;
+    const s = t / 1000;
+    const alvoVo = modo === 'idle' ? 0 : modo === 'listening' ? 0.35 + 0.3 * Math.abs(Math.sin(s * 2.3) * Math.sin(s * 0.9 + 1))
+      : 0.45 + 0.45 * Math.abs(Math.sin(s * 5.1) * Math.sin(s * 1.7));
+    nivel += ((reduz ? (modo === 'idle' ? 0 : 0.4) : alvoVo) - nivel) * 0.12;
     orb.style.setProperty('--lvl', nivel.toFixed(3));
     barras.forEach((b, i) => {
-      const onda = 0.5 + 0.5 * Math.abs(Math.sin(t / 120 + i * 0.8));
-      b.style.transform = `scaleY(${(0.2 + nivel * 0.8 * onda).toFixed(3)})`;
+      const onda = Math.abs(Math.sin(s * (modo === 'speaking' ? 6 : 3) + i * 0.55)) * 0.7 + 0.3;
+      b.style.transform = `scaleY(${(0.08 + nivel * onda * 0.92).toFixed(3)})`;
     });
     if (inicio) {
       const s = Math.floor((performance.now() - inicio) / 1000);
       tempo.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
     }
-    if (rodando || nivel > 0.01) requestAnimationFrame(animar);
+    requestAnimationFrame(animar);
   }
 
   async function tocar() {
     if (rodando) return;
     rodando = true; inicio = performance.now();
     chat.innerHTML = ''; acoes.classList.remove('is-in');
-    requestAnimationFrame(animar);
     for (const fala of roteiro) {
       marcar(fala.passo);
-      if (fala.quem === 'acoes') { acoes.classList.add('is-in'); estado.textContent = 'Aguardando sua escolha'; break; }
+      if (fala.quem === 'acoes') { acoes.classList.add('is-in'); break; }
       const el = document.createElement('div');
       el.className = `sdr-msg ${fala.quem}`;
       el.innerHTML = `<small>${fala.quem === 'bina' ? 'Bina' : 'Cliente'}</small>`;
@@ -58,9 +69,10 @@
       alvo = 0.05; estado.textContent = 'Pensando';
       await esperar(450);
     }
-    alvo = 0; rodando = false; inicio = 0;
+    alvo = 0; rodando = false; inicio = 0; estado.textContent = 'Aguardando sua escolha';
   }
 
+  requestAnimationFrame(animar);
   raiz.querySelector('.sdr-replay').addEventListener('click', () => {
     timers.forEach(clearTimeout); timers = []; rodando = false; tocar();
   });

@@ -903,3 +903,6 @@
   .hero-squad .squad-samuel { height: 62%; left: -8%; }
   .hero-squad .squad-luma { height: 62%; right: -10%; }
 }
+
+/* A entrada de voz agora é o widget flutuante da Bina (bina-widget.js); a cápsula antiga do hero sai para não duplicar. */
+.hero-glass-console { display: none !important; }
