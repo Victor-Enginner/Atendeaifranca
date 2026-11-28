@@ -185,7 +185,7 @@
   }
 
   const roteiro = [
-    ['bina', 'Oi! Eu sou a Bina, da Atende Franca. Me conta: qual é o seu negócio?'],
+    ['bina', 'Oi! Eu sou a Bina, da Atende Franca. Qual é o seu negócio?'],
     ['cliente', 'Tenho uma clínica e perco paciente que manda mensagem à noite.'],
     ['bina', 'Entendi. Isso é comum. Hoje, quem responde quando a clínica fecha?'],
     ['cliente', 'Ninguém. Só vejo de manhã.'],
