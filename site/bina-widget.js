@@ -142,7 +142,21 @@
     pc = new RTCPeerConnection({ iceServers });
     senderMic = pc.addTransceiver(mic.getAudioTracks()[0], { direction: 'sendrecv' }).sender;
     pc.addTransceiver('video', { direction: 'sendrecv' });
-    pc.createDataChannel('chat');
+    // Legendas ao vivo (protocolo RTVI do Pipecat): o que o cliente disse e o que a Bina está falando.
+    const canal = pc.createDataChannel('chat');
+    let balaoBina = null;
+    canal.onopen = () => { try { canal.send(JSON.stringify({ label: 'rtvi-ai', type: 'client-ready', id: 'w1', data: { version: '1.0.0', about: { library: 'bina-widget' } } })); } catch (e) { /* sem legendas */ } };
+    canal.onmessage = (ev) => {
+      let m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+      const texto = (m.data && m.data.text) || '';
+      if (m.type === 'user-transcription' && m.data && m.data.final !== false && texto.trim()) {
+        balaoBina = null; falar('cliente', texto.trim());
+      } else if (m.type === 'bot-transcription' && texto) {
+        if (!balaoBina) { falar('bina', ''); balaoBina = chat.lastElementChild; }
+        balaoBina.textContent = (balaoBina.textContent + texto).replace(/\s+/g, ' ').trimStart();
+        chat.scrollTop = chat.scrollHeight;
+      }
+    };
     const audio = new Audio(); audio.autoplay = true;
     actx = new (window.AudioContext || window.webkitAudioContext)();
     const analisar = (tr) => { const a = actx.createAnalyser(); a.fftSize = 512; actx.createMediaStreamSource(new MediaStream([tr])).connect(a); return a; };
