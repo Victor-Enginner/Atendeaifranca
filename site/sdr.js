@@ -22,7 +22,7 @@
   const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const roteiro = [
-    { quem: 'bina', passo: 0, texto: 'Oi! Eu sou a Bina, da Atende Franca. Me conta: qual é o seu negócio?' },
+    { quem: 'bina', passo: 0, texto: 'Oi! Eu sou a Bina, da Atende Franca. Qual é o seu negócio?' },
     { quem: 'cliente', passo: 1, texto: 'Tenho uma clínica odontológica e perco paciente que manda mensagem à noite.' },
     { quem: 'bina', passo: 1, texto: 'Entendi. Isso é comum. Hoje, quem responde quando a clínica fecha?' },
     { quem: 'cliente', passo: 2, texto: 'Ninguém. Só vejo de manhã.' },
